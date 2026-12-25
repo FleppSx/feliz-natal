@@ -1,0 +1,68 @@
+:root{--marinho:#0b1a3a;--azul:#bcd6f5;--neve:#f7faff;--ouro:#f2cd6b;--prata:#c9d3e0;--rubi:#c4384b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{font:500 1.2rem/1.65 "Cormorant Garamond",Georgia,serif;color:var(--neve);background:linear-gradient(#0b1a3a,#132c5c 40%,#0b1a3a) var(--marinho);overflow-x:hidden;text-align:center;-webkit-tap-highlight-color:transparent}
+.locked{overflow:hidden;height:100vh}
+h1,h2{font:400 2.7rem/1.2 "Great Vibes",cursive;color:var(--ouro);margin-bottom:1.2rem;text-wrap:balance}
+p{margin-bottom:1rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+[hidden]{display:none!important}
+#ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#abertura{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(circle at 50% 0,#294a86,#0b1a3a 65%);display:flex;flex-direction:column;align-items:center;transition:opacity 1.4s,transform 1.4s}
+#abertura.saindo{opacity:0;transform:scale(1.08);pointer-events:none}
+.conteudo{max-width:34rem;padding:0 1.5rem;margin-top:auto;animation:surgir 2s both}
+@keyframes surgir{from{opacity:0;transform:translateY(16px)}}
+blockquote{font-style:italic;color:var(--azul);margin:1rem 0 1.4rem}
+cite{display:block;color:var(--prata);font-size:1rem}
+.botao{background:var(--rubi);border:2px solid var(--ouro);border-radius:3rem;padding:.8rem 1.8rem;font-weight:700;box-shadow:0 0 22px #f2cd6b66}
+.bosque{display:flex;align-items:flex-end;justify-content:center;gap:1rem;margin-top:auto;padding-top:1rem;width:100%;border-bottom:14px solid var(--neve);flex-shrink:0}
+.bosque svg{width:70px;height:91px}.bosque svg:nth-child(2){width:105px;height:137px}
+.estrela{width:64px;height:64px;flex-shrink:0;margin:calc(1rem + env(safe-area-inset-top)) auto .5rem;background:var(--ouro);clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);animation:brilhar 2.5s ease-in-out infinite alternate}
+@keyframes brilhar{to{transform:scale(1.2);filter:brightness(1.3)}}
+.bulbs circle,.raio{animation:piscar 2s ease-in-out infinite alternate}
+.bulbs circle:nth-child(even){animation-delay:1s}
+@keyframes piscar{to{opacity:.4}}
+.luzes{display:flex;justify-content:space-around;border-top:2px solid #1d5c4a}
+.luzes i{width:9px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:piscar 1.6s infinite alternate}
+section{max-width:36rem;margin:auto;padding:4rem 1.4rem;border-bottom:1px solid #f2cd6b55}
+.presepio{width:100%;height:auto;margin-bottom:1.5rem}
+.velas{display:flex;justify-content:center;gap:1.6rem;margin-top:2rem;align-items:flex-end}
+.velas i{width:14px;height:44px;background:var(--rubi);position:relative}
+.velas i:nth-child(2){height:60px}
+.velas i::before{content:"";position:absolute;left:2px;bottom:100%;width:10px;height:18px;border-radius:50% 50% 45% 45%;background:var(--ouro);box-shadow:0 0 18px 6px #f2cd6b88;animation:piscar .9s infinite alternate}
+figure{margin:0 auto 2.8rem}
+.foto{display:block;width:100%;padding:10px;background:var(--neve);border:4px double var(--ouro);position:relative}
+.foto::before,.foto::after{content:"🎄";position:absolute;top:-18px;left:-8px;font-size:1.8rem}
+.foto::after{content:"⭐";left:auto;right:-8px}
+.foto img{display:block;width:100%;height:auto}
+figcaption{font-style:italic;color:var(--azul);margin-top:.8rem}
+.dica{font-size:1rem;color:var(--prata)}
+#envelope{display:block;position:relative;width:min(280px,100%);height:180px;margin:auto;background:var(--prata);border:3px solid var(--ouro);overflow:hidden}
+.aba{position:absolute;inset:0 0 35%;background:var(--azul);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.selo{position:absolute;left:calc(50% - 26px);top:88px;width:52px;height:52px;line-height:52px;border-radius:50%;background:var(--rubi);font-size:1.6rem}
+#envelope[aria-expanded=true] .aba{transform:scaleY(0)}
+#carta{margin-top:1.5rem;padding:2rem 1.4rem;background:var(--neve);color:#1b2a4a;border-top:8px solid var(--rubi);text-align:left;animation:surgir 1s .5s both}
+.arvore{width:200px;height:260px;filter:drop-shadow(0 0 22px #f2cd6b77)}
+.presentes button{font-size:2.6rem;padding:.3rem .8rem;animation:pular 3s infinite}
+.presentes button:nth-child(2){animation-delay:.4s}.presentes button:nth-child(3){animation-delay:.8s}
+@keyframes pular{85%{transform:none}90%{transform:rotate(-12deg) translateY(-6px)}95%{transform:rotate(12deg)}}
+.assinatura{font:2.2rem "Great Vibes",cursive;color:var(--ouro);margin-top:2rem}
+#site{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+#player{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(.6rem + env(safe-area-inset-bottom));width:min(94%,26rem);display:flex;align-items:center;gap:.6rem;padding:.4rem .8rem;border:2px solid var(--ouro);border-radius:3rem;background:#0b1a3af2;font-size:1rem}
+#play{width:46px;height:46px;flex-shrink:0;border-radius:50%;background:var(--rubi)}
+#status{flex:1;text-align:left;line-height:1.2}
+#volume{width:30%;accent-color:var(--ouro);height:40px}
+.ondas{display:flex;gap:3px;align-items:flex-end;height:20px}
+.ondas i{width:3px;height:5px;background:var(--ouro)}
+.tocando .ondas i{animation:onda .6s infinite alternate}.ondas i:nth-child(even){animation-delay:.3s!important}
+@keyframes onda{to{height:20px}}
+#topo{position:fixed;z-index:25;right:1rem;bottom:calc(5.2rem + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:2px solid var(--ouro);background:var(--marinho)}
+dialog{margin:auto;border:4px double var(--ouro);background:var(--marinho);padding:.6rem;width:96vw;max-width:700px;text-align:center}
+dialog::backdrop{background:#000d}
+dialog img{width:100%;height:auto;max-height:75vh;object-fit:contain}
+dialog button{padding:.7rem 2rem;color:var(--neve)}
+.coracao{position:fixed;z-index:40;pointer-events:none;color:#ff8d9c;animation:subir 1s forwards}
+@keyframes subir{to{opacity:0;transform:translateY(-60px)}}
+section{transition:opacity 1s}section.oculta{opacity:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
